@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دورك – DORAK</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF5F6;--card:#fff;--ink:#0B2530;--mut:#5A7480;--pri:#0E7C86;--pri2:#0A5A62;--acc:#F5A524;--ok:#12A15F;--bad:#D14343;--line:#DDEAEC;--sh:0 4px 16px rgba(10,60,70,.08);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 70px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A171B;--card:#122429;--ink:#E6F1F3;--mut:#8FA9B0;--line:#21404A;--pri:#22A6B3;--pri2:#0F5963;--sh:0 4px 16px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0A171B;--card:#122429;--ink:#E6F1F3;--mut:#8FA9B0;--line:#21404A;--pri:#22A6B3;--pri2:#0F5963;--sh:0 4px 16px rgba(0,0,0,.35)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Segoe UI",Tahoma,system-ui,sans-serif;font-size:14px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pri2);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:linear-gradient(135deg,var(--pri2),var(--pri));color:#fff;padding:12px max(14px,calc((100% - 430px)/2 + 14px)) 16px;display:flex;align-items:center;gap:10px;border-radius:0 0 22px 22px;box-shadow:0 6px 18px rgba(10,90,98,.25)}
+header svg{width:42px;height:42px;flex:none}
+header b{font-size:21px;font-weight:800;display:block;line-height:1.1}
+header small{color:#fff;opacity:.88;font-size:12px}
+main{padding:10px 10px 8px;max-width:430px;margin:0 auto}
+h2{font-size:15px;margin:14px 4px 6px;font-weight:800}
+h2::before{content:"";display:inline-block;width:4px;height:14px;background:var(--acc);border-radius:3px;margin-inline-end:8px;vertical-align:-2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:var(--sh)}
+.welcome{background:linear-gradient(135deg,var(--acc),#FFCF6B);color:#2A1B00;border-radius:16px;padding:12px 14px;margin-bottom:10px;display:flex;flex-direction:column;gap:2px}
+.welcome b{font-size:17px}.welcome span{font-size:13px;opacity:.85}
+.hero{position:relative;text-align:center;border:0;background:linear-gradient(160deg,var(--pri2),var(--pri));color:#fff;box-shadow:0 8px 24px rgba(14,124,134,.35);padding:16px 12px}
+.hero::before,.hero::after{content:"";position:absolute;top:58%;width:18px;height:18px;border-radius:50%;background:var(--bg)}
+.hero::before{right:-9px}.hero::after{left:-9px}
+.hero small{color:#D8F0F2;opacity:1}
+.hero.now{background:linear-gradient(160deg,#0E8A52,#19B36B);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(25,179,107,.5)}50%{box-shadow:0 0 0 12px rgba(25,179,107,0)}}
+.big{font-size:56px;font-weight:800;line-height:1.1;color:var(--pri);letter-spacing:1px}
+.hero .big{color:#fff}
+.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.hero .row{justify-content:center;gap:14px;margin:8px 0 6px;border-top:1px dashed rgba(255,255,255,.45);padding-top:10px}
+.prog{height:6px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden;margin:4px 0 10px}
+.prog i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .6s}
+small,.mut{color:var(--mut);font-size:13px}
+button{font:inherit;border:0;border-radius:12px;padding:8px 14px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-weight:700;font-size:14px;cursor:pointer;min-height:38px;transition:transform .12s,opacity .2s}
+button:active{transform:scale(.97)}
+button.ghost{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+.hero button.ghost{color:#fff;border-color:rgba(255,255,255,.65)}
+button.bad{background:var(--bad)}
+button.acc{background:linear-gradient(135deg,#FFB93B,#F5A524);color:#2A1B00}
+button.sm{padding:6px 10px;min-height:34px;font-size:13px}
+button:disabled{opacity:.45}
+input,select{font:inherit;width:100%;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--pri);border-color:transparent}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--line);color:var(--ink)}
+.tag.ok{background:#D6F2E3;color:#116B3B}.tag.w{background:#FFE9BF;color:#7A4E00}.tag.x{background:#FBDCDC;color:#8A1F1F}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center;box-shadow:var(--sh);font-size:12px;color:var(--mut)}
+.stats b{display:block;font-size:22px;color:var(--pri)}
+.li{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0;border-top:1px solid var(--line)}
+.li:first-child{border-top:0}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.num{font-weight:800;font-size:18px;color:var(--pri);min-width:34px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;display:flex;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(10,60,70,.08);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav button{flex:1;background:transparent;color:var(--mut);border-radius:0;padding:8px 4px;min-height:54px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600}
+nav button svg{width:22px;height:22px}
+nav button.on{color:var(--pri);box-shadow:inset 0 3px 0 var(--pri)}
+#toast{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 76px);left:50%;transform:translateX(-50%);background:#0B2530;color:#fff;padding:10px 18px;border-radius:14px;z-index:20;display:none;max-width:90%;text-align:center;box-shadow:var(--sh)}
+.note{background:#FFF6E0;color:#6B4A00;border-radius:12px;padding:10px;font-size:13px;margin-bottom:10px}
+.ai{background:var(--bg);color:var(--ink);border:1px dashed var(--pri);border-radius:12px;padding:10px;margin-top:8px;white-space:pre-wrap;font-size:14px;text-align:start}
+.bars{display:flex;align-items:flex-end;gap:3px;height:70px;margin:10px 0 2px}
+.bars i{flex:1;background:linear-gradient(var(--pri),var(--pri2));border-radius:4px 4px 0 0;min-height:2px}
+.bl{display:flex;justify-content:space-between}
+.board{background:linear-gradient(160deg,#07262B,#0B4A52);border-radius:18px;padding:12px;color:#fff;box-shadow:var(--sh)}
+.bh{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 10px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:8px}
+.bq{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.bq small{display:block;color:#BFE3E7}
+.bq.on{background:rgba(25,179,107,.28);outline:2px solid #19B36B}
+.bq.off{opacity:.5}
+.bn{font-size:44px;font-weight:800;color:var(--acc);min-width:64px;text-align:center;line-height:1}
+.hb{display:grid;grid-template-columns:110px 1fr 28px;align-items:center;gap:8px;margin-top:8px;font-size:13px}
+.hb div{height:10px;background:var(--line);border-radius:9px;overflow:hidden}
+.hb i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--acc));border-radius:9px}
+.prof{color:var(--mut)}
+.edit{margin:8px 0;background:var(--bg);border-radius:12px;padding:8px 10px}
+.edit summary{cursor:pointer;color:var(--pri);font-weight:700;font-size:13px;list-style:none}
+.edit summary small{color:var(--mut);font-weight:400}
+.av{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;display:flex;align-items:justify-content:center;align-items:center;font-weight:800;font-size:21px;flex:none;box-shadow:0 4px 10px rgba(10,90,98,.25)}
+.fac summary{gap:12px}.fac summary>span:not(.av){flex:1}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-start:6px}
+.dot.g{background:#19B36B}.dot.a{background:#F5A524}.dot.r{background:#D14343}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.tiles div{background:var(--bg);border-radius:14px;padding:8px;text-align:center;font-size:12px;color:var(--mut)}
+.tiles b{display:block;font-size:30px;line-height:1.15;color:var(--pri);font-weight:800}
+header::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 12% 130%,rgba(255,255,255,.2),transparent 45%),radial-gradient(circle at 92% -40%,rgba(245,165,36,.32),transparent 42%)}
+header>*{position:relative;z-index:1}
+body{background:radial-gradient(900px 360px at 100% -5%,rgba(14,124,134,.12),transparent 70%),var(--bg)}
+button{box-shadow:0 3px 8px rgba(10,90,98,.22)}
+button.ghost,nav button,button:disabled{box-shadow:none}
+nav button.on{background:rgba(14,124,134,.09)}
+.card{transition:box-shadow .2s}
+.live{margin-inline-start:auto;font-size:12px;display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.18);padding:3px 9px;border-radius:99px}
+.live i{width:8px;height:8px;border-radius:50%;background:#4ADE80;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.fac summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+.fac summary::-webkit-details-marker{display:none}
+.chev{width:22px;height:22px;color:var(--pri);transition:transform .2s;flex:none}
+.fac[open] .chev{transform:rotate(180deg)}
+.fac[open] summary{margin-bottom:6px;border-bottom:1px solid var(--line);padding-bottom:8px}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2BD0D9"/><stop offset="1" stop-color="#0A5A62"/></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="18" fill="url(#lg)" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><circle cx="32" cy="32" r="18" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="85 28" stroke-linecap="round" transform="rotate(-70 32 32)"/><path d="M32 21v11l7 4" fill="none" stroke="#FFB93B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="13" r="5" fill="#FFB93B" stroke="#fff" stroke-width="2"/></svg>
+<div><b>دورك <span style="font-weight:600;font-size:13px;letter-spacing:2px;opacity:.85">DORAK</span></b><small>دورك محفوظ، ووقتك أثمن</small></div>
+<span class="live"><i></i>مباشر</span>
+</header>
+<main id="app"><div class="card">جارٍ التحميل…</div></main>
+<nav>
+<button data-r="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>المراجع</button>
+<button data-r="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 8v6M9 11h6"/></svg>المنشأة</button>
+<button data-r="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>الإدارة</button>
+<button data-r="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>العرض</button>
+</nav>
+<div id="toast"></div>
+<script>
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB_y5HVPTx3aLvXsNBQFX3f5b0wIovgKPY",
+  authDomain: "dorak-c01b7.firebaseapp.com",
+  projectId: "dorak-c01b7",
+  storageBucket: "dorak-c01b7.firebasestorage.app",
+  messagingSenderId: "1085753719100",
+  appId: "1:1085753719100:web:5aa0sfb03cdd2cdc55c639"
+};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Aden'}).format(new Date());
+const ACT=['waiting','called','serving'];
+const LBL={waiting:'منتظر',called:'تم النداء',serving:'قيد الخدمة',done:'مكتمل',cancelled:'ملغى',no_show:'لم يحضر'};
+let db=null,me='guest',role='p',fid=null,ready=false,S={fac:[],q:[],t:[],c:[]},seen={},AIA={},AG={},OPEN={};
+const PROF=q=>{const a=[q.doctor&&'د. '+q.doctor,q.specialty,q.hours&&'الدوام: '+q.hours].filter(Boolean);return a.length?`<br><small class="prof">${a.map(esc).join(' · ')}</small>`:''};
+const crowd=n=>n>=6?'r':n>=3?'a':'g';
+const F=id=>S.fac.find(x=>x.id===id),Q=id=>S.q.find(x=>x.id===id);
+const todayT=()=>S.t.filter(t=>t.day===day());
+const waitingOf=qid=>todayT().filter(t=>t.qid===qid&&t.status==='waiting').sort((a,b)=>a.sk-b.sk||a.num-b.num);
+const aheadOf=t=>waitingOf(t.qid).filter(o=>o.sk<t.sk||(o.sk===t.sk&&o.num<t.num)).length;
+function avgSvc(qid){const d=todayT().filter(t=>t.qid===qid&&t.status==='done'&&t.calledAt&&t.finishedAt);
+ if(!d.length)return Q(qid)?.avg||10;return Math.max(1,Math.round(d.reduce((a,t)=>a+(t.finishedAt-t.calledAt),0)/d.length/60000))}
+function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
+const tag=s=>`<span class="tag ${s==='done'||s==='active'?'ok':s==='cancelled'||s==='no_show'||s==='suspended'?'x':'w'}">${LBL[s]||({active:'معتمدة',pending:'بانتظار الاعتماد',suspended:'موقوفة'})[s]||s}</span>`;
+
+async function aiSample(prompt,opts){
+ if(typeof window.claude!=='undefined'&&typeof window.claude.use==='function'){
+  const sm=await window.claude.use('sample');
+  if(sm)return sm(prompt,opts);
+ }
+ throw new Error('no_ai');
+}
+
+/* ---------- Views ---------- */
+function vP(){
+ const my=todayT().filter(t=>t.uid===me&&ACT.includes(t.status));let h=my.length?'':'<div class="welcome"><b>احجز دورك بلا انتظار</b><span>اختر العيادة وتابع دورك من هاتفك</span></div>';
+ my.forEach(t=>{const q=Q(t.qid),f=F(t.fid)||{},a=aheadOf(t);
+  h+=`<div class="card hero ${t.status==='called'?'now':''}"><small>${esc(f.name)} · ${esc(q?.name)}</small><div class="big">${t.num}</div>
+  ${t.status==='called'?'<b>حان دورك! تفضل بالدخول</b>':`<div class="row"><span>قبلك: <b>${a}</b></span><span>الحالي: <b>${q?.current||'—'}</b></span><span>≈ ${a*avgSvc(t.qid)} دقيقة</span></div><div class="prog"><i style="width:${Math.max(10,100-a*12)}%"></i></div>`}
+  <button class="ghost sm" data-act="cancel" data-id="${t.id}">إلغاء الرقم</button>
+  <div style="text-align:start;margin-top:10px"><div class="acts"><input id="ai-${t.id}" placeholder="اسأل مساعد دورك: متى أخرج من البيت؟" style="flex:1"><button class="sm acc" data-act="ask" data-id="${t.id}">اسأل ✨</button></div>${AIA[t.id]?`<div class="ai">${esc(AIA[t.id])}</div><button class="sm ghost" data-act="say" data-id="${t.id}" style="margin-top:6px">🔊 استمع للرد</button>`:''}</div></div>`});
+ h+=`<div class="card"><b>🤖 وكيل الحجز</b><br><small>اطلب منه ما تريد، فيختار ويحجز بموافقتك</small><div class="acts" style="margin-top:6px"><input id="ag" placeholder="مثال: احجز لي في أقل عيادة ازدحاماً" style="flex:1"><button class="sm acc" data-act="agp">اطلب</button></div>${AG.pm?`<div class="ai">${esc(AG.pm)}</div><button class="sm ghost" data-act="agclose" style="margin-top:6px">إخفاء ✕</button>`:''}${AG.p?`<div class="acts" style="margin-top:6px"><button class="sm" data-act="agpok">نعم، احجز</button><button class="sm ghost" data-act="agpno">لا</button></div>`:''}</div>`;
+ h+='<h2>العيادات المتاحة</h2><input id="pname" placeholder="اسمك الأول (اختياري، فالنداء يكون بالرقم)" style="margin-bottom:10px">';
+ const fs=S.fac.filter(f=>f.status==='active');
+ if(!fs.length)h+='<div class="card mut">لا توجد منشآت معتمدة بعد.</div>';
+ fs.forEach(f=>{const sq=S.q.filter(q=>q.fid===f.id);h+=`<details class="card fac" data-fid="${f.id}" ${OPEN[f.id]?'open':''}><summary><span class="av">${esc(((f.name||'؟').trim())[0])}</span><span><b>${esc(f.name)}</b><br><small>${esc(f.city||'')} · ${sq.length} عيادة فرعية · ${sq.reduce((n,q)=>n+waitingOf(q.id).length,0)} منتظر</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>${sq.length?'':'<div class="mut" style="padding:8px 0">لا توجد عيادات فرعية بعد</div>'}`;
+  S.q.filter(q=>q.fid===f.id).forEach(q=>{const has=my.some(t=>t.qid===q.id);
+   h+=`<div class="li"><div><b>${esc(q.name)}</b>${q.open?`<span class="dot ${crowd(waitingOf(q.id).length)}"></span>`:''}${PROF(q)}<br><small>${q.open?`المنتظرون: ${waitingOf(q.id).length} · الحالي: ${q.current||'—'}`:'مغلق حالياً'}</small></div>
+   <button data-act="take" data-id="${q.id}" ${!q.open||has?'disabled':''}>${has?'لديك رقم':'احصل على رقم'}</button></div>`});
+  h+='</details>'});
+ const hist=S.t.filter(t=>t.uid===me&&!ACT.includes(t.status)).sort((a,b)=>b.ts-a.ts).slice(0,8);
+ if(hist.length){h+='<h2>سجل الانتظار</h2><div class="card">'+hist.map(t=>`<div class="li"><span>${esc(F(t.fid)?.name||'')} · رقم ${t.num}<br><small>${t.day}</small></span>${tag(t.status)}</div>`).join('')+'</div>'}
+ h+=`<h2>شكوى أو اقتراح</h2><div class="card"><input id="cmp" placeholder="اكتب رسالتك"><div style="height:8px"></div><button data-act="complain">إرسال</button></div>`;
+ return h}
+
+function vS(){
+ let h='<div class="note">وضع التجربة: أي مستخدم يستطيع إدارة أي منشأة. في النسخة النهائية تُربط الصلاحيات بحسابات الموظفين.</div>';
+ h+=`<select id="fsel" data-act="fsel">${'<option value="">— اختر المنشأة —</option>'+S.fac.map(f=>`<option value="${f.id}" ${f.id===fid?'selected':''}>${esc(f.name)}</option>`).join('')}</select>`;
+ h+=`<h2>تسجيل منشأة جديدة</h2><div class="card"><input id="nf" placeholder="اسم العيادة أو المركز"><div style="height:8px"></div><button data-act="regfac">تسجيل (يحتاج اعتماد الإدارة)</button></div>`;
+ const f=F(fid);if(!f)return h;
+ const qs=S.q.filter(q=>q.fid===fid),tt=todayT().filter(t=>t.fid===fid);
+ const wt=tt.filter(t=>t.status==='waiting').length;
+ const cw=tt.filter(t=>t.calledAt);const avgW=cw.length?Math.round(cw.reduce((a,t)=>a+(t.calledAt-t.ts),0)/cw.length/60000):0;
+ h+=`<h2>${esc(f.name)} ${tag(f.status)}</h2><div class="stats"><div><b>${tt.length}</b>مراجعو اليوم</div><div><b>${wt}</b>منتظرون</div><div><b>${avgW}</b>دقيقة انتظار</div></div>`;
+ const hs=[];for(let i=6;i<=22;i++)hs.push(tt.filter(t=>new Date(t.ts+108e5).getUTCHours()===i).length);const mx=Math.max(1,...hs);
+ h+=`<div class="card"><b>ازدحام اليوم بالساعات</b><div class="bars">${hs.map(n=>`<i style="height:${n/mx*100}%"></i>`).join('')}</div><div class="bl"><small>6 ص</small><small>2 م</small><small>10 م</small></div><button class="acc sm" data-act="sum" data-id="${f.id}" style="margin-top:8px">✨ ملخص ذكي لليوم</button>${AIA['s'+f.id]?`<div class="ai">${esc(AIA['s'+f.id])}</div>`:''}</div>`;
+ h+=`<div class="card"><b>🤖 وكيل الاستقبال</b><br><small>يحلل الطوابير ويقترح إجراءات، وتنفذ بموافقتك</small><div style="margin-top:6px"><button class="sm acc" data-act="ags" data-id="${f.id}">اقترح إجراءات</button></div>${AG.sm?`<div class="ai">${esc(AG.sm)}</div>`:''}${(AG.s||[]).map((a,i)=>`<div class="li"><span>${esc(a.label)}<br><small>${esc(a.why||'')}</small></span><button class="sm" data-act="agx" data-id="${i}">نفّذ</button></div>`).join('')}${(AG.s||[]).length>1?`<button class="sm" data-act="agxall" style="margin-top:6px">نفّذ الكل</button>`:''}${(AG.sm||(AG.s||[]).length)?`<button class="sm ghost" data-act="agclose" style="margin-top:6px;margin-inline-start:6px">إخفاء ✕</button>`:''}</div>`;
+ qs.forEach(q=>{const w=waitingOf(q.id),cur=todayT().find(t=>t.qid===q.id&&t.status==='called');
+  h+=`<div class="card"><div class="row"><b>${esc(q.name)}</b><span>${q.open?'<span class="tag ok">مفتوح</span>':'<span class="tag x">مغلق</span>'}</span></div>
+  <details class="edit" data-fid="p-${q.id}" ${OPEN['p-'+q.id]?'open':''}><summary>ملف العيادة الفرعية ✎${PROF(q).replace('<br>',' ')}</summary><div style="display:grid;gap:6px;margin-top:6px"><input id="pd-${q.id}" placeholder="اسم الطبيب" value="${esc(q.doctor||'')}"><input id="ps-${q.id}" placeholder="التخصص" value="${esc(q.specialty||'')}"><input id="ph-${q.id}" placeholder="الدوام (مثال: 4 م – 9 م، السبت إلى الخميس)" value="${esc(q.hours||'')}"><button class="sm" data-act="saveprof" data-id="${q.id}">حفظ الملف</button></div></details><div class="tiles"><div>الرقم الحالي<b>${q.current||'—'}</b></div><div>المنتظرون<b>${w.length}</b></div></div>
+  <div class="acts"><button data-act="next" data-id="${q.id}">استدعاء التالي</button>
+  ${cur?`<button class="ghost" data-act="st" data-id="${cur.id}" data-s="done">إنهاء ${cur.num}</button>`:''}
+  <button class="ghost" data-act="toggle" data-id="${q.id}">${q.open?'إغلاق':'فتح'}</button><button class="sm bad" data-act="delq" data-id="${q.id}">${AG.del===q.id?'تأكيد الحذف':'حذف'}</button></div>
+  <div style="height:8px"></div><div class="acts"><input id="m-${q.id}" placeholder="اسم مراجع حضر بلا هاتف" style="flex:1"><button class="acc" data-act="desk" data-id="${q.id}">إصدار رقم</button></div>
+  ${w.map(t=>`<div class="li"><span><span class="num">${t.num}</span> ${esc(t.name||'مراجع التطبيق')}${t.src==='desk'?' <small>(استقبال)</small>':''}</span>
+  <span class="acts"><button class="sm ghost" data-act="st" data-id="${t.id}" data-s="postponed">تأجيل</button><button class="sm ghost" data-act="st" data-id="${t.id}" data-s="no_show">تخطي</button><button class="sm bad" data-act="st" data-id="${t.id}" data-s="cancelled">إلغاء</button></span></div>`).join('')}</div>`});
+ h+=`<div class="card"><input id="nq" placeholder="اسم العيادة الفرعية (قسم أو طبيب، مثل: الأسنان)"><div style="height:8px"></div><button data-act="addq">إضافة عيادة فرعية</button></div>`;
+ return h}
+
+function vA(){
+ const tt=todayT();
+ let h=`<div class="stats"><div><b>${S.fac.length}</b>منشآت</div><div><b>${tt.length}</b>أرقام اليوم</div><div><b>${S.c.filter(c=>c.status==='open').length}</b>شكاوى مفتوحة</div></div>`;
+ const mxx=Math.max(1,...S.fac.map(f=>tt.filter(t=>t.fid===f.id).length));
+ h+=`<div class="card"><b>أرقام اليوم لكل منشأة</b>${S.fac.map(f=>{const n=tt.filter(t=>t.fid===f.id).length;return `<div class="hb"><span>${esc(f.name)}</span><div><i style="width:${n/mxx*100}%"></i></div><b>${n}</b></div>`}).join('')}</div><h2>المنشآت</h2>`;
+ if(!S.fac.length)h+='<div class="card mut">لا توجد منشآت.</div>';
+ S.fac.forEach(f=>{h+=`<div class="card"><div class="row"><b>${esc(f.name)}</b>${tag(f.status)}</div><small>أرقام اليوم: ${tt.filter(t=>t.fid===f.id).length} · مكتمل: ${tt.filter(t=>t.fid===f.id&&t.status==='done').length}</small>
+ <div class="acts" style="margin-top:8px">${f.status!=='active'?`<button class="sm" data-act="fst" data-id="${f.id}" data-s="active">اعتماد</button>`:''}${f.status!=='suspended'?`<button class="sm bad" data-act="fst" data-id="${f.id}" data-s="suspended">إيقاف</button>`:''}</div></div>`});
+ h+='<h2>الشكاوى والدعم</h2>';
+ const cs=S.c.slice().sort((a,b)=>b.ts-a.ts);
+ h+=cs.length?cs.map(c=>`<div class="card"><div class="row"><span>${esc(c.text)}</span>${c.status==='open'?`<button class="sm" data-act="resolve" data-id="${c.id}">تم الحل</button>`:'<span class="tag ok">محلولة</span>'}</div></div>`).join(''):'<div class="card mut">لا توجد شكاوى.</div>';
+ h+=`<h2>المخاطر وخطة المعالجة</h2><div class="card">${[['ضعف الإنترنت','واجهة خفيفة وتحديث تلقائي عند عودة الاتصال'],['مراجع بلا هاتف','إصدار رقم يدوي من الاستقبال'],['مقاومة الموظفين','واجهة بسيطة وتدريب قصير'],['الخصوصية','لا تُخزَّن بيانات طبية، الرقم فقط'],['الأمان','عزل بيانات كل منشأة وتسجيل دخول الموظفين في النسخة العامة']].map(r=>`<div class="li"><span><b>${r[0]}</b><br><small>${r[1]}</small></span></div>`).join('')}</div>`;
+ return h}
+
+function vD(){
+ let h='<div class="note">شاشة عرض للصالة: افتحها على شاشة أو جهاز لوحي في الاستقبال وتتحدث تلقائياً.</div>';
+ h+=`<select id="fsel" data-act="fsel">${'<option value="">— اختر المنشأة —</option>'+S.fac.map(f=>`<option value="${f.id}" ${f.id===fid?'selected':''}>${esc(f.name)}</option>`).join('')}</select><div style="height:10px"></div>`;
+ const f=F(fid);if(!f)return h+'<div class="card mut">اختر المنشأة لعرض شاشتها.</div>';
+ const qs=S.q.filter(q=>q.fid===fid);
+ h+=`<div class="board"><div class="bh"><b>${esc(f.name)}</b><span>${new Date().toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Aden'})}</span></div>`;
+ h+=qs.map(q=>{const c=todayT().find(t=>t.qid===q.id&&t.status==='called'),w=waitingOf(q.id);
+  return `<div class="bq ${c?'on':''} ${q.open?'':'off'}"><div><b>${esc(q.name)}</b>${q.doctor?`<small>د. ${esc(q.doctor)}${q.specialty?' · '+esc(q.specialty):''}</small>`:''}<small>${q.open?`المنتظرون: ${w.length}${w[0]?` · التالي: ${w[0].num}`:''}`:'مغلق'}</small></div><div class="bn">${c?c.num:(q.current||'—')}</div></div>`}).join('')||'<div style="padding:14px">لا توجد عيادات فرعية</div>';
+ return h+'</div>'}
+
+/* ---------- Render ---------- */
+function render(){
+ if(!ready)return;if(fid&&!F(fid))fid=null;const keep={};document.querySelectorAll('#app input').forEach(i=>keep[i.id]=i.value);
+ $('#app').innerHTML=role==='p'?vP():role==='s'?vS():role==='d'?vD():vA();
+ for(const id in keep){const e=document.getElementById(id);if(e)e.value=keep[id]}
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.r===role));
+ todayT().filter(t=>t.uid===me&&ACT.includes(t.status)).forEach(t=>{
+  if(t.status==='called'&&!seen[t.id+'c']){seen[t.id+'c']=1;toast('حان دورك! رقم '+t.num);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
+  else if(t.status==='waiting'&&aheadOf(t)<=3&&!seen[t.id+'n']){seen[t.id+'n']=1;toast('اقترب دورك: قبلك '+aheadOf(t)+' فقط')}})}
+
+/* ---------- Actions ---------- */
+const col=n=>db.collection(n);
+async function issue(qid,name,pn){const q=Q(qid);if(!q||!q.open)return toast('الطابور مغلق');
+ const d=day(),n=Math.max(0,...todayT().filter(t=>t.qid===qid).map(t=>t.num))+1,ts=Date.now();
+ await col('tickets').add({qid,fid:q.fid,uid:name?null:me,name:name||pn||null,num:n,day:d,status:'waiting',sk:ts,ts,src:name?'desk':'app'});
+ toast('رقمك: '+n)}
+async function setSt(id,s){const t=S.t.find(x=>x.id===id);if(!t)return;
+ if(s==='postponed'){const w=waitingOf(t.qid),i=w.findIndex(x=>x.id===id),tg=w[Math.min(i+3,w.length-1)];
+  return col('tickets').doc(id).update({sk:(tg?tg.sk:t.sk)+1,status:'waiting'})}
+ const u={status:s};if(['done','no_show','cancelled'].includes(s))u.finishedAt=Date.now();return col('tickets').doc(id).update(u)}
+function pj(t){const a=t.indexOf('{');if(a<0)throw 0;for(let b=t.indexOf('}',a);b>=0;b=t.indexOf('}',b+1)){try{return JSON.parse(t.slice(a,b+1))}catch(e){}}throw 0}
+async function smx(sm,p,o){let last;for(let i=0;i<2;i++){last=await sm(p,o);try{pj(last.text);return last}catch(e){}}return last}
+async function runA(a){if(a.type==='next')return next(a.qid);if(a.type==='noshow')return setSt(a.tid,'no_show');if(a.type==='close')return col('queues').doc(a.qid).update({open:false})}
+async function next(qid){const cur=todayT().find(t=>t.qid===qid&&t.status==='called');
+ const nx=waitingOf(qid)[0];if(!nx)return toast('لا يوجد منتظرون');
+ if(cur)await col('tickets').doc(cur.id).update({status:'done',finishedAt:Date.now()});
+ await col('tickets').doc(nx.id).update({status:'called',calledAt:Date.now()});
+ await col('queues').doc(qid).update({current:nx.num})}
+
+const A={
+ take:id=>issue(id,null,($('#pname')?.value||'').trim()),
+ desk:id=>{const v=($('#m-'+id)?.value||'').trim()||'مراجع';$('#m-'+id).value='';return issue(id,v)},
+ cancel:id=>setSt(id,'cancelled'),
+ st:(id,e)=>setSt(id,e.dataset.s),
+ next:id=>next(id),
+ toggle:id=>col('queues').doc(id).update({open:!Q(id).open}),
+ addq:async()=>{const v=($('#nq').value||'').trim();if(!v||!fid)return toast('اكتب اسم العيادة الفرعية');await col('queues').add({fid,name:v,open:true,current:0,avg:10});$('#nq').value=''},
+ regfac:async()=>{const v=($('#nf').value||'').trim();if(!v)return toast('اكتب اسم المنشأة');const r=await col('facilities').add({name:v,city:'مأرب',status:'pending'});fid=r.id;$('#nf').value='';toast('تم التسجيل بانتظار الاعتماد')},
+ fst:(id,e)=>col('facilities').doc(id).update({status:e.dataset.s}),
+ complain:async()=>{const v=($('#cmp').value||'').trim();if(!v)return;await col('complaints').add({uid:me,text:v,status:'open',ts:Date.now()});$('#cmp').value='';toast('تم إرسال رسالتك')},
+ resolve:id=>col('complaints').doc(id).update({status:'resolved'}),
+ agp:async()=>{const v=($('#ag')?.value||'').trim();
+  const my=todayT().filter(t=>t.uid===me&&ACT.includes(t.status)).map(t=>t.qid);
+  const opts=S.q.filter(q=>q.open&&F(q.fid)?.status==='active'&&!my.includes(q.id)).map(q=>({qid:q.id,facility:F(q.fid).name,queue:q.name,waiting:waitingOf(q.id).length,minutesPerPerson:avgSvc(q.id),doctor:q.doctor||'',specialty:q.specialty||'',hours:q.hours||''}));
+  if(!opts.length){AG.pm='لا توجد طوابير متاحة الآن';AG.p=null;return render()}
+  const load=x=>x.waiting*x.minutesPerPerson+x.waiting/1000;
+  const by=(arr,dir)=>arr.slice().sort((x,y)=>dir*(load(x)-load(y)))[0];
+  const N=t=>String(t||'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ً-ْ]/g,'');
+  const Wd=t=>N(t).replace(/[^؀-ۿ0-9 ]/g,' ').split(/\s+/).map(w=>w.replace(/^ال/,'')).filter(Boolean);
+  const STOP=['عياده','عيادات','تجريبيه','عامه','قسم','طابور','دكتور','طبيب','مستشفي','مركز','طبي','في','لي','احجز','اريد','ابغي','ابي','من','الي','علي','عند','انا','هل','اين'];
+  const rw=Wd(v),nv=N(v);
+  const least=/(اقل|الاقل)(?:ها|ه)?\s*(عياده\s*|طابور\s*)?(ازدحام|زحام|انتظار)|(اسرع|الاسرع)/.test(nv);
+  const most=/(اكثر|الاكثر)(?:ها|ه)?\s*(عياده\s*|طابور\s*)?(ازدحام|زحام|انتظار)/.test(nv);
+  const keys=x=>[...Wd(x.queue),...Wd(x.facility),...Wd(x.specialty),...Wd(x.doctor)].filter(w=>!STOP.includes(w)&&(w.length>=3||/^[0-9]+$/.test(w)));
+  const sc=x=>[...new Set(keys(x))].filter(k=>rw.includes(k)).length;const mxs=Math.max(0,...opts.map(sc));const named=mxs>0?opts.filter(x=>sc(x)===mxs):[];
+  let pick=null,why='',src='';
+  if(!v){pick=by(opts,1);why='الأقل انتظاراً';src='قاعدة ثابتة'}
+  else if(named.length||least||most){pick=by(named.length?named:opts,most?-1:1);
+   why=named.length?(most?'الأكثر ازدحاماً ضمن ما طابق اسمه':least?'الأقل انتظاراً ضمن ما طابق اسمه':'طابق اسم العيادة'):(most?'الأكثر ازدحاماً حسب طلبك':'الأقل انتظاراً');src='قاعدة ثابتة'}
+  if(!pick){
+   AG.pm='الوكيل يفكر…';AG.p=null;render();
+   try{
+    const r=await smx(aiSample,`أنت وكيل حجز في تطبيق دورك. اختر طابوراً واحداً من القائمة يحقق طلب المراجع. أعد JSON فقط بدون أي شرح خارجه بالشكل {"qid":"...","reason":"سبب قصير بالعربية"}. اختر qid من القائمة فقط.
+طلب المراجع: ${v}
+الطوابير: ${JSON.stringify(opts)}`,{cache:false});
+    const j=pj(r.text);const o=opts.find(x=>x.qid===j.qid);if(!o)throw 'nomatch';pick=o;why=j.reason||'مطابقة الطلب';src='الذكاء الاصطناعي'
+   }catch(e){pick=by(opts,1);why='تم اختيار العيادة الأقل انتظاراً تلقائياً';src='قاعدة ثابتة'}
+  }
+  AG.p=pick.qid;AG.pm=`اقترح الوكيل: ${pick.facility} – ${pick.queue}
+المنتظرون: ${pick.waiting} · ≈ ${Math.round(pick.waiting*pick.minutesPerPerson)} دقيقة
+السبب: ${why} (${src})`;render()},
+ agpok:async()=>{const id=AG.p;AG.p=null;AG.pm='';if(id)await issue(id,null,($('#pname')?.value||'').trim());render()},
+ agpno:()=>{AG.p=null;AG.pm='';render()},
+ saveprof:async id=>{await col('queues').doc(id).update({doctor:($('#pd-'+id)?.value||'').trim(),specialty:($('#ps-'+id)?.value||'').trim(),hours:($('#ph-'+id)?.value||'').trim()});toast('تم حفظ ملف العيادة الفرعية')},
+ agclose:()=>{AG.pm='';AG.p=null;AG.sm='';AG.s=[];render()},
+ ags:async id=>{
+  const now=Date.now(),qs=S.q.filter(q=>q.fid===id).map(q=>{const w=waitingOf(q.id),c=todayT().find(t=>t.qid===q.id&&t.status==='called');return{qid:q.id,name:q.name,open:q.open,waiting:w.slice(0,6).map(t=>({tid:t.id,num:t.num,waitedMin:Math.round((now-t.ts)/60000)})),called:c?{tid:c.id,num:c.num,sinceMin:Math.round((now-(c.calledAt||now))/60000)}:null}});
+  AG.sm='الوكيل يحلل الطوابير…';AG.s=[];render();
+  try{
+   const r=await smx(aiSample,`أنت وكيل استقبال في عيادة. حلل الطوابير واقترح حتى 3 إجراءات مفيدة فقط. أعد JSON فقط: {"summary":"جملة","actions":[{"type":"next","qid":"","tid":"","why":"سبب قصير"}]}.
+البيانات: ${JSON.stringify(qs)}`,{cache:false});
+   const j=pj(r.text);
+   AG.s=(j.actions||[]).slice(0,3).map(a=>{const q=Q(a.qid||''),t=S.t.find(x=>x.id===a.tid);
+    if(a.type==='next'&&q&&q.fid===id)return{type:'next',qid:q.id,label:`استدعاء التالي في ${q.name}`,why:a.why};
+    if(a.type==='noshow'&&t&&t.fid===id&&t.status==='called')return{type:'noshow',tid:t.id,label:`تخطي الرقم ${t.num} (لم يحضر)`,why:a.why};
+    if(a.type==='close'&&q&&q.fid===id)return{type:'close',qid:q.id,label:`إغلاق ${q.name}`,why:a.why};return null}).filter(Boolean);
+   AG.sm=j.summary||(AG.s.length?'':'الوضع سليم، لا إجراءات مقترحة')
+  }catch(e){
+   AG.s=[];
+   qs.forEach(q=>{if(q.called&&q.called.sinceMin>=8)AG.s.push({type:'noshow',tid:q.called.tid,label:`تخطي الرقم ${q.called.num} (لم يحضر)`,why:'مرّ أكثر من 8 دقائق على النداء'});else if(!q.called&&q.waiting.length)AG.s.push({type:'next',qid:q.qid,label:`استدعاء التالي في ${q.name}`,why:`${q.waiting.length} منتظرون ولا أحد قيد النداء`})});
+   AG.sm='اقتراحات فورية حسب حالة الطوابير'+(AG.s.length?'':' — الوضع مستقر حالياً')
+  }
+  render()},
+ agx:async i=>{const a=(AG.s||[])[+i];if(!a)return;await runA(a);AG.s.splice(+i,1);if(!AG.s.length)AG.sm='';render()},
+ agxall:async()=>{for(const a of (AG.s||[]))await runA(a);AG.s=[];AG.sm='تم تنفيذ الإجراءات';render();setTimeout(()=>{AG.sm='';render()},3000)},
+ delq:async id=>{if(AG.del!==id){AG.del=id;render();setTimeout(()=>{if(AG.del===id){AG.del=null;render()}},4000);return}
+  AG.del=null;for(const t of S.t.filter(x=>x.qid===id))await col('tickets').doc(t.id).delete();await col('queues').doc(id).delete();toast('تم حذف العيادة الفرعية')},
+ say:id=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(AIA[id]||'');u.lang='ar-SA';u.rate=.95;speechSynthesis.speak(u)}catch(e){toast('الصوت غير مدعوم في هذا المتصفح')}},
+ ask:async id=>{const t=S.t.find(x=>x.id===id);if(!t)return;const q=Q(t.qid),f=F(t.fid)||{};const v=($('#ai-'+id)?.value||'').trim()||'متى يجب أن أكون في العيادة؟';
+  AIA[id]='جارٍ التفكير…';render();
+  try{
+   const r=await aiSample(`أنت مساعد في تطبيق دورك لطوابير العيادات. أجب بالعربية في جملتين كحد أقصى.
+المنشأة: ${f.name}
+الطابور: ${q?.name}
+رقمي: ${t.num}
+حالتي: ${LBL[t.status]}
+عدد من قبلي: ${aheadOf(t)}
+الرقم الحالي: ${q?.current||'لم يبدأ'}
+الوقت التقريبي لكل مراجع بالدقائق: ${avgSvc(t.qid)}
+سؤال المراجع: ${v}`,{cache:false});
+   AIA[id]=r.text
+  }catch(e){
+   const a=aheadOf(t);
+   AIA[id]=`قبلك ${a} من المنتظرين، والوقت التقريبي ${a*avgSvc(t.qid)} دقيقة، والرقم الحالي ${q?.current||'لم يبدأ بعد'}.`
+  }
+  render()},
+ sum:async id=>{const f=F(id),tt=todayT().filter(t=>t.fid===id);AIA['s'+id]='جارٍ التحليل…';render();
+  const by={};tt.forEach(t=>{const h=new Date(t.ts+108e5).getUTCHours();by[h]=(by[h]||0)+1});const cw=tt.filter(t=>t.calledAt);
+  try{
+   const r=await aiSample(`أنت محلل في تطبيق دورك. اكتب بالعربية ملخصاً قصيراً (3 نقاط كحد أقصى) لمدير العيادة من بيانات اليوم مع توصية عملية واحدة.
+العيادة: ${f.name}
+إجمالي المراجعين: ${tt.length}
+مكتمل: ${tt.filter(t=>t.status==='done').length}
+منتظرون: ${tt.filter(t=>t.status==='waiting').length}
+لم يحضر أو ملغى: ${tt.filter(t=>['no_show','cancelled'].includes(t.status)).length}
+متوسط الانتظار قبل النداء بالدقائق: ${cw.length?Math.round(cw.reduce((a,t)=>a+(t.calledAt-t.ts),0)/cw.length/60000):'غير متوفر'}
+التوزيع بالساعة: ${JSON.stringify(by)}`,{cache:false});
+   AIA['s'+id]=r.text
+  }catch(e){
+   const dn=tt.filter(t=>t.status==='done').length,wt2=tt.filter(t=>t.status==='waiting').length,av=cw.length?Math.round(cw.reduce((a,t)=>a+(t.calledAt-t.ts),0)/cw.length/60000):0;
+   AIA['s'+id]=`ملخص اليوم: ${tt.length} مراجعاً، ${dn} مكتمل، ${wt2} منتظر، ومتوسط الانتظار قبل النداء ${av} دقيقة.`
+  }
+  render()}
+};
+
+document.addEventListener('click',async e=>{
+ const r=e.target.closest('nav button');if(r){role=r.dataset.r;return render()}
+ const b=e.target.closest('[data-act]');if(!b||b.tagName==='SELECT')return;
+ try{await A[b.dataset.act](b.dataset.id,b)}catch(err){toast(err&&err.code==='permission-denied'?'فعّلي Firestore بوضع الاختبار (Test mode)':'تعذر التنفيذ، حاولي مجدداً')}});
+document.addEventListener('change',e=>{if(e.target.id==='fsel'){fid=e.target.value||null;render()}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.fid)OPEN[d.dataset.fid]=d.open},true);
+setInterval(()=>{if(role==='d')render()},30000);
+
+/* ---------- Boot ---------- */
+(async()=>{
+ me=localStorage.getItem('dorak_uid');
+ if(!me){me='u_'+Math.random().toString(36).slice(2,10);localStorage.setItem('dorak_uid',me)}
+ try{
+  if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+  db=firebase.firestore();
+  const sub=(n,k)=>col(n).onSnapshot(s=>{S[k]=s.docs.map(d=>({id:d.id,...d.data()}));ready=true;render()},err=>{
+   console.error(err);toast('تأكدي من إنشاء Firestore في وضع الاختبار');ready=true;render();
+  });
+  sub('facilities','fac');sub('queues','q');sub('tickets','t');sub('complaints','c');
+  setTimeout(()=>{if(!ready){ready=true;render()}},2500);
+ }catch(e){
+  $('#app').innerHTML='<div class="card">تعذر تهيئة Firebase.</div>';
+ }
+})();
+</script>
+</body>
+</html>
